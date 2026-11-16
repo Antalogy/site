@@ -1,0 +1,30 @@
+# Antalogy — AI-Ready Desktop Markdown Word Processor
+
+> Antalogy is a 100% local-first, cross-platform desktop word processor for Markdown (.md) featuring a familiar Microsoft Word-style ribbon interface, seamless one-click .docx import/export, Mermaid diagram support, and an integrated zero-telemetry AI Assistant compatible with local and cloud OpenAI-compatible LLMs.
+
+## Core Overview
+- **Product Name:** Antalogy
+- **Category:** Desktop Word Processor, Markdown Editor, Local-First AI Writing Tool
+- **Pricing:** 100% Free for personal and enterprise usage
+- **Platforms:** Windows (.msi, .exe, Microsoft Store), macOS (.dmg, .app for Apple Silicon), and Linux (executable, Flatpak)
+- **Architecture:** Native desktop binary compiled with Go and Wails, using OS native webview engines (WebView2 on Windows, WebKit on macOS) with zero bundled Chromium overhead.
+- **Interface Screenshot:** [Antalogy Desktop Interface](https://antalogy.com) — Shows the Word-style formatting ribbon, Markdown document editor, Mermaid Gantt diagram, integrated AI Assistant generating a project milestones table, and Settings window with local LLM endpoints (LM Studio, Unsloth Desktop).
+
+## Key Features & Capabilities
+- **Word-Style Ribbon UI for Markdown:** Familiar formatting toolbar, tables, lists, built-in document outline navigation, search, and multi-window editing directly over plain `.md` files.
+- **Seamless Microsoft Word (.docx) Interoperability:** One-click import of `.docx` to `.md` without modifying original files. Preserves formatting, lists, tables, and images (converting embedded EMF/WMF to PNG). One-click export from `.md` to `.docx` using custom Word document styles—no Microsoft Word installation required.
+- **Mermaid Diagrams:** Native support for Mermaid data visualization diagrams (such as Gantt charts), exported to `.docx` as high-quality PNG images.
+- **Integrated Air-Gapped AI Assistant:** Built-in chat pane with one-click, two-way sync between the full document (or selected text) and the LLM.
+- **Universal LLM Compatibility:** Connects to any OpenAI-compatible API endpoint. Features localhost autodiscovery and out-of-the-box support for **Ollama, LM Studio / Bionic, Unsloth Desktop, and Lemonade Server**, plus custom on-prem or cloud endpoints. Supports multiple LLM profiles for one-click switching.
+- **Token & Context Optimization:** Editing in Markdown reduces LLM token waste by 31–35% compared to `.docx` XML overhead. Automatically skips embedded images when sending document text to LLMs to eliminate image bloat and save context window space.
+
+## Privacy & Security
+- **100% Local-First & Zero Telemetry:** No cloud backend, no analytics, no keystroke logging, and zero tracking scripts.
+- **Dormant AI by Default:** The AI Assistant makes zero network calls until explicitly enabled and configured by the user.
+
+## Key Pages & Resources
+- [Homepage & Overview](https://antalogy.com): Product overview, benefits, and comparison metrics.
+- [UI Screenshot](https://antalogy.com): Full view of the Word-style ribbon, Mermaid Gantt chart, AI Assistant pane, and local LLM settings.
+- [Downloads](https://antalogy.com#download): Installers for Windows, macOS, and Linux.
+- [AI Assistant & FAQ](https://antalogy.com#faq): Details on local LLM setup, token efficiency, and privacy architecture.
+- [Contact](mailto:info@antalogy.com): Direct engineering team contact for technical and enterprise inquiries.

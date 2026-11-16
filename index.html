@@ -12,8 +12,80 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Antalogy — AI-Ready Desktop Word Processor</title>
-<meta name="description" content="Antalogy is an AI-ready desktop word processor: the familiarity of a Word interface for Markdown, the privacy of local-first, and the LLM of your choice. Available on Windows and macOS.">
+<!-- Основные SEO-метатеги -->
+<title>Antalogy — AI-Ready Desktop Markdown Word Processor (Windows, macOS, Linux)</title>
+<meta name="description" content="Free local-first desktop Markdown (.md) word processor with a familiar Word ribbon UI, one-click .docx import/export, Mermaid diagrams, and a zero-telemetry AI Assistant for Ollama, LM Studio, Unsloth Desktop, and cloud LLMs.">
+<link rel="canonical" href="https://antalogy.com">
+
+<!-- Open Graph / Facebook / Telegram / LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Antalogy">
+<meta property="og:url" content="https://antalogy.com">
+<meta property="og:title" content="Antalogy — The freedom of Markdown. The power of Word.">
+<meta property="og:description" content="100% local-first desktop word processor for Markdown with a familiar Word interface, seamless .docx import/export, Mermaid support, and a zero-telemetry AI Assistant for local and cloud LLMs.">
+<meta property="og:image" content="https://antalogy.com/screen-linux.png">
+<meta property="og:image:secure_url" content="https://antalogy.com/screen-linux.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Antalogy desktop Markdown word processor showing a Word-style ribbon, Mermaid Gantt chart, integrated AI Assistant generating a project table, and local LLM settings for LM Studio and Unsloth Desktop.">
+
+<!-- Twitter / X Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Antalogy — AI-Ready Desktop Markdown Word Processor">
+<meta name="twitter:description" content="Familiar Word-like UI for plain Markdown (.md) files. One-click .docx conversion, Mermaid diagrams, and private local AI (Ollama, LM Studio, Unsloth) with zero telemetry.">
+<meta name="twitter:image" content="https://antalogy.com/screen-linux.png">
+<meta name="twitter:image:alt" content="Antalogy Markdown word processor interface with Word ribbon, Mermaid diagram, and local AI Assistant.">
+
+<!-- Schema.org JSON-LD для поисковых систем и ИИ-краулеров -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Antalogy",
+  "headline": "AI-Ready Desktop Markdown Word Processor",
+  "description": "Local-first, cross-platform desktop word processor for Markdown (.md) with a familiar Microsoft Word-style ribbon interface, one-click .docx import and export, Mermaid diagram support, and a zero-telemetry AI Assistant for local and cloud OpenAI-compatible LLMs.",
+  "url": "https://antalogy.com",
+  "image": "https://antalogy.com/screen-linux.png",
+  "screenshot": [
+    {
+      "@type": "ImageObject",
+      "url": "https://antalogy.com/screen-linux.png",
+      "caption": "Antalogy editing a Markdown project plan with a Word-style ribbon, Mermaid Gantt diagram, AI Assistant generating a milestones table, and Settings showing LM Studio and Unsloth Desktop endpoints."
+    }
+  ],
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Word Processor, Markdown Editor",
+  "operatingSystem": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-11-09",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org",
+    "description": "100% Free for personal and enterprise usage"
+  },
+  "featureList": [
+    "Familiar Word-style ribbon interface for plain Markdown (.md) files",
+    "One-click import of Microsoft Word (.docx) preserving formatting, lists, tables, and images",
+    "One-click export from Markdown (.md) to .docx with custom Word styles and no Word installation required",
+    "Native Mermaid diagram support (including Gantt charts) with high-quality PNG export to .docx",
+    "Integrated air-gapped AI Assistant with two-way document and selection sync",
+    "Out-of-the-box support and localhost autodiscovery for Ollama, LM Studio / Bionic, Unsloth Desktop, Lemonade Server, and any OpenAI-compatible API",
+    "100% local-first architecture with zero telemetry and no cloud backend"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Antalogy",
+    "email": "info@antalogy.com",
+    "url": "https://antalogy.com"
+  }
+}
+</script>
+
 <link rel="icon" type="image/webp" href="appicon.webp">
 <script>document.documentElement.className += ' js';</script>
 <style>
@@ -287,13 +359,10 @@ td.gain{color:var(--btn);font-weight:600}
     </div>
     <div class="announce">
       <div class="announce-card reveal">
-        <img src="general.jpg" width="1024" height="649"
-             alt="A knowledge worker at a laptop surrounded by floating documents, checklists and charts.">
         <div class="announce-body">
-          <p class="lead">09 November 2026:<br/>
-		  The release of Antalogy Markdown Word Processor is officially live following its preview period!</p>
+          <p class="lead">New v1.0 Release: Antalogy Markdown Word Processor is officially live following its preview period!</p>
           <p>Antalogy is now a fully featured, Word-equivalent processor for Markdown, offering seamless import and export of .docx documents—complete with styles, images, and Mermaid diagrams. It features an out-of-the-box AI Assistant that connects natively with local, corporate, and cloud-based LLMs compatible with the OpenAI API.</p>
-          <p class="free">100% Free for to use for personal and enterprise usage!</p>
+          <p class="free">100% Free for personal and enterprise use!</p>
           <!-- <p class="note"><a href="founder-corner.html">Visit the Founder's Corner page</a> to get exclusive project insights.</p> -->
         </div>
       </div>
@@ -346,8 +415,8 @@ td.gain{color:var(--btn);font-weight:600}
           <li>Formatting, lists, tables and images are preserved.</li>
           <li>Embedded EMF/WMF images are converted to cross-platform PNG where possible.</li>
 		  <li>One-click export .md to .docx with styles from Word document (select it in Settings).</li>
-		  <li>Mermaid-diagrams are exporting to .docx as high-quality PNG.</li>
-		  <li>Word is not needed to import and export.</li>
+		  <li>Mermaid diagrams export to .docx as high-quality PNG.</li>
+		  <li>No Word license needed for .docx conversion.</li>
 		  <li>Import/export on Windows, macOS, Linux.</li>
         </ul>
       </div>
@@ -530,7 +599,7 @@ td.gain{color:var(--btn);font-weight:600}
         <details>
           <summary>Local OS Webview Execution<span class="plus" aria-hidden="true"></span></summary>
           <div class="faq-body">
-            <p>The user interface is powered by Svelte and rendered through your operating system's native webview engine (WebView2 on Windows and WebKit on macOS) instead of a bundled Chromium instance. This ensures the app operates isolated within your local system environment with no unauthorized internet connectivity.</p>
+            <p>The user interface is powered by Svelte and rendered through your operating system's native webview engine (WebView2 on Windows, native WebKit on macOS, and WebKitGTK on Linux) instead of a bundled Chromium instance. This ensures the app operates isolated within your local system environment with no unauthorized internet connectivity.</p>
           </div>
         </details>
 
@@ -601,7 +670,7 @@ td.gain{color:var(--btn);font-weight:600}
 <footer class="footer" >
   <div class="section-content">
     <p>Antalogy — AI-ready desktop word processor. The familiarity of a Word interface for Markdown. The privacy of local-first. The LLM of your choice.</p>
-    <p>Antalogy is available on Windows and macOS. The integrated AI Assistant is compatible with any LLM that supports the OpenAI API; a local or remote LLM endpoint is required for AI features.</p>
+    <p>Antalogy is available on Windows, macOS and Linux. The integrated AI Assistant is compatible with any LLM that supports the OpenAI API; a local or remote LLM endpoint is required for AI features.</p>
 	<p><strong>Copyright © Antalogy Rights Owners, 2026.</strong><p>
     <div class="footer-links">
       <a href="#benefits">Benefits</a><a href="#assistant">AI Assistant</a><a href="#faq">FAQ</a><a href="#privacy">Privacy Policy</a><a href="mailto:info@antalogy.com">Contact Us</a><a href="#top">Back to top</a>
