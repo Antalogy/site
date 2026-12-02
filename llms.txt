@@ -29,5 +29,5 @@
 - [Homepage & Overview](https://antalogy.com): Product overview, benefits, and comparison metrics.
 - [UI Screenshot](https://antalogy.com): Full view of the Word-style ribbon, Mermaid Gantt chart, AI Assistant pane, and local LLM settings.
 - [Downloads](https://antalogy.com/index.html#download): Installers for Windows, macOS, and Linux.
-- [FAQ](https://antalogy.com/faq.html): LLM optimization (Markdown vs .docx/.odt token efficiency) and zero-telemetry local-first privacy architecture.
+- [Product Details](https://antalogy.com/details.html): Functional and technology comparison with Zettlr, MarkText, Typora and Obsidian; LLM optimization (Markdown vs .docx/.odt token efficiency); zero-telemetry local-first privacy architecture.
 - [Contact](mailto:info@antalogy.com): Direct engineering team contact for technical and enterprise inquiries.

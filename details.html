@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antalogy Product Details — Comparison, LLM Optimization &amp; Privacy</title>
+<meta name="description" content="Product details for Antalogy: functional and technology comparison with Zettlr, MarkText, Typora and Obsidian, Markdown vs .docx/.odt token efficiency for LLMs, and zero-telemetry local-first privacy architecture.">
+<link rel="canonical" href="https://antalogy.com/details.html">
+
+<!-- Schema.org JSON-LD: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "isPartOf": {"@id": "https://antalogy.com/#antalogy"},
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Functional view",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antalogy provides a familiar, Microsoft Word-like ribbon interface and multi-window environment, while seamlessly editing plain .md files underneath. It enables one-click, non-destructive import of standard business documents (.docx, .odt, .pdf), automatically preserving critical structures like tables, lists, and images, while stripping rich-text bloat into lean Markdown for efficient AI processing. For external business communications, it also provides one-click export to .docx with original styles preserved. By contrast, traditional word processors trap content in verbose, AI-hostile XML binaries, while standard Markdown editors (Obsidian, Typora, Zettlr) rely on unfamiliar, developer-centric interfaces and lack native rich-text document conversion — forcing business users to juggle fragmented plugins or manual copy-pasting. Antalogy runs natively on Windows, macOS and Linux with OS 'Open with' integration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Technology view",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antalogy pairs a natively compiled Go + Wails 3 backend with Svelte 5 and Microsoft FluentUI WebComponents on top of your OS WebView (WebView2 on Windows, WebKit on macOS, GTK WebKit on Linux). By contrast, Zettlr, MarkText, Typora, and Obsidian all bundle Electron (Chromium + Node.js) and use Vue, vanilla TypeScript, or jQuery for their UI layers. Architectural takeaways: native Go + Wails avoids bundling a ~120+ MB Chromium browser and V8 runtime per app and parses .docx/.odt/.pdf directly in Go without external Pandoc processes; Svelte 5's fine-grained reactivity with Fluent UI Web Components gives Shadow DOM encapsulation and Office ergonomics without Virtual DOM overhead; Antalogy's custom Svelte 5 rich-text WYSIWYG engine hides Markdown syntax completely, while Zettlr and Obsidian build atop CodeMirror 6 with syntax-tree decorations that swap raw tokens for rendered widgets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why Markdown is the Native Language of AI",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While formats like .docx and .odt are engineered for print rendering and WYSIWYG editing, Markdown is engineered for data exchange. Its hierarchical, plain-text structure aligns perfectly with how Large Language Models (LLMs) parse, reason, and generate text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Core Advantages for AI Workflows",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Higher Accuracy: a clean, semantic structure reduces hallucination rates and improves formatting fidelity in AI outputs; the model focuses on meaning, not hidden styling codes. Faster Inference: less structural overhead means quicker tokenization, lower latency, and faster response generation. Future-Proof Archives: Markdown remains universally readable, editable, and interoperable across decades and platforms — no OS dependencies, no vendor lock-in, zero format decay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The Context Window Impact",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The context window is the AI's working memory. Every token spent on XML scaffolding, hidden styling, or metadata is a token stolen from your actual content. Structural noise fills the AI's memory faster: as documents grow, the model reaches its token limit sooner, causing it to forget early instructions and degrading overall output quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why Traditional Formats (DOCX & ODT) Consume More Tokens",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both .docx and .odt are fundamentally inefficient for direct LLM processing. An .odt file is a ZIP archive containing multiple XML files whose verbose tags, redundant style attributes, and extensive metadata bloat the token count. DOCX relies on complex Office Open XML structures that wrap simple text in formatting noise. Most LLM APIs do not accept raw .odt or .docx binaries directly as text — they require intermediate parsing tools that can introduce artifacts, errors, or data loss before the text reaches the AI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Estimated Token Consumption Comparison",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switching from a rich-text format (DOCX or ODT) to Markdown cuts token waste by 31-35%: roughly ~650 vs ~950 tokens for a small document (~500 words), ~3,300 vs ~5,000 for medium (~2,500 words), and ~13,000 vs ~20,000 for large (~10,000 words). Based on typical business documents containing headers, lists, tables, and standard formatting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "No Data Collection & No Telemetry",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We do not track your usage, we do not log your keystrokes, and we do not collect any personal or behavioral data. There are no tracking scripts, analytics tools, or telemetry frameworks embedded in the software. What you write, edit, or process stays strictly on your machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "100% Local Architecture",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antalogy is compiled into a native desktop binary using Go and Wails. It does not look for, connect to, or maintain any cloud backend. Your documents (.md and .docx files) are read and written directly to your local file system. We have no servers capable of receiving or storing your documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Local OS WebView Execution",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The user interface is powered by Svelte and rendered through your operating system's native webview engine (WebView2 on Windows, native WebKit on macOS, and WebKitGTK on Linux) instead of a bundled Chromium instance. This ensures the app operates isolated within your local system environment with no unauthorized internet connectivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Air-Gapped AI Integration (Bring Your Own LLM)",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The integrated AI Assistant is entirely dormant by default. Antalogy does not route your text through any proprietary AI proxies or intermediate cloud setups; no content is ever sent to an LLM without your explicit, manual action. Content exchange occurs only if you add your own OpenAI-compatible API keys or point the app to your local inference server (such as LM Studio, Lemonade Server, Ollama, or Unsloth Desktop). You may optionally attach document content, selected text, or a local file via dedicated buttons — nothing is attached automatically. No text, prompts, or token matrices are ever sent to us or any third party."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Open for Traffic Audits",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because we operate in complete transparency, we invite any user, engineer, or security auditor to drop Antalogy into a secure sandbox or monitor its network traffic using tools like Wireshark. With the 'Enable AI Assistant' option switched off you will find exactly zero unexpected network calls leaving your machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Corporate Status",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antalogy is currently developed and maintained by an independent group of software engineers in bootstrap mode. As the product transitions into a formal legal structure for enterprise utilities (such as high-volume B2B bulk conversion pipelines and OEM/White Label/Bundle licensing), this policy will remain anchored to the core principle that your standalone desktop files are yours alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Contact Us",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For any privacy-related or technical questions, feel free to reach out directly to the engineering team at info@antalogy.com."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/webp" href="appicon.webp">
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --ink:#1d1d1f;
+  --gray:#6e6e73;
+  --gray-dk:#86868b;
+  --hair:#d2d2d7;
+  --bg-alt:#f5f5f7;
+  --link:#0066cc;
+  --btn:#0071e3;
+  --btn-hover:#0077ed;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);color:var(--ink);background:#fff;
+  font-size:17px;line-height:1.47059;font-weight:400;letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:#b3d7ff}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px;border-radius:6px}
+#faq,.faq-wrap h3,.faq-wrap h4{scroll-margin-top:72px}
+
+.section-content{max-width:1050px;margin:0 auto;padding-left:22px;padding-right:22px}
+
+/* ---------------- local nav ---------------- */
+.localnav{
+  position:sticky;top:0;z-index:100;height:52px;
+  background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.1);
+}
+.localnav .section-content{height:100%;display:flex;align-items:center}
+.ln-title{
+  display:flex;align-items:center;gap:9px;
+  font-size:21px;font-weight:600;letter-spacing:.011em;color:var(--ink);
+}
+.ln-title:hover{text-decoration:none}
+.ln-title img{width:24px;height:auto}
+.ln-menu{margin-left:auto;display:flex;align-items:center;gap:26px}
+.ln-menu a{font-size:12px;letter-spacing:-.01em;color:rgba(29,29,31,.8)}
+.ln-menu a:hover{color:var(--ink);text-decoration:none}
+.ln-pill{
+  background:var(--btn);color:#fff !important;border-radius:980px;
+  padding:4px 12px;font-size:12px;font-weight:400;white-space:nowrap;
+}
+.ln-pill:hover{background:var(--btn-hover);text-decoration:none !important}
+@media(max-width:734px){.ln-menu a:not(.ln-pill){display:none}}
+
+/* ---------------- type ---------------- */
+.typ-headline{
+  font-size:clamp(32px,4.6vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.015em;
+}
+
+/* ---------------- hero ---------------- */
+.hero{padding:64px 0 32px;text-align:center;background:#fff}
+.hero h1{max-width:820px;margin:0 auto}
+
+/* ---------------- topics list (left sticky column on desktop) ---------------- */
+.toc{max-width:640px;margin:0 auto 52px;text-align:left;padding-top:6px}
+@media(min-width:981px){
+  #faq .section-content{
+    display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);
+    column-gap:48px;align-items:start;max-width:1360px;
+  }
+  .toc{position:sticky;top:76px;max-width:none;margin:0;padding-top:0;max-height:calc(100vh - 76px);overflow-y:auto}
+  #faq .section-content .faq-wrap{margin-top:0;border-top:0}
+  .faq-wrap > .faq-section-title:first-child{margin-top:0}
+}
+.toc-group + .toc-group{margin-top:30px}
+.toc-title{font-size:clamp(15px,1.8vw,17px);font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.toc-title a{color:inherit}
+.toc-list{list-style:none;margin-top:8px}
+.toc-list li + li{margin-top:6px}
+.toc-list a{font-size:14px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.toc-list a:hover{color:var(--btn);text-decoration:none}
+
+/* ---------------- bands ---------------- */
+.band{padding:clamp(0px,3.5vw,44px) 0;text-align:center}
+.band-head{max-width:780px;margin:0 auto}
+
+/* ---------------- FAQ (non-collapsible blocks) ---------------- */
+#faq .band-head{font-size:clamp(24px,3.4vw,40px)}
+.faq-section-title{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.015em;text-align:left;margin:clamp(12px,4.5vw,52px) 0 24px;color:var(--btn)}
+.faq-wrap{margin:52px auto 0;text-align:left;border-top:1px solid var(--hair)}
+.faq-item{border-bottom:1px solid var(--hair);padding-top:24px;padding-bottom:28px}
+.faq-q{font-size:clamp(18px,2.2vw,21px);font-weight:600;line-height:1.3;letter-spacing:.011em;color:var(--ink)}
+.faq-body h5{margin-top:30px;font-size:17px;font-weight:600;letter-spacing:-.022em;color:var(--ink)}
+.faq-body{margin-top:14px;padding-right:40px}
+.faq-body p{font-size:17px;letter-spacing:-.022em}
+.faq-body p + p,.faq-body ul + p{margin-top:14px}
+.faq-body ul{list-style:none;margin-top:14px}
+.faq-body ul li{position:relative;padding:5px 0 5px 26px;font-size:17px;line-height:1.47;letter-spacing:-.022em}
+.faq-body ul li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:2px;border-radius:2px;background:var(--btn)}
+.faq-body strong{font-weight:600}
+.faq-body code{font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--bg-alt);padding:1px 5px;border-radius:4px}
+
+/* token table */
+.table-scroll{overflow-x:auto;margin:20px 0 10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px}
+caption{position:absolute;left:-9999px}
+th,td{padding:13px 16px;text-align:right;white-space:nowrap;font-size:15px;letter-spacing:-.016em}
+th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:2px}
+th:last-child,td:last-child{padding-right:2px}
+thead th{font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--gray);border-bottom:1px solid var(--hair)}
+tbody td{border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+tbody td:first-child strong{font-weight:600}
+td.gain{color:var(--btn);font-weight:600}
+.foot-note{font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--gray)}
+
+/* comparison table (text cells wrap) */
+table.compare{min-width:900px}
+table.compare th,table.compare td{white-space:normal;text-align:left;vertical-align:top;font-size:14px;line-height:1.5;padding:12px 14px}
+table.compare thead th{font-size:13px}
+
+/* ---------------- footer ---------------- */
+.footer{background:var(--bg-alt);padding:0 0 46px}
+.footer .section-content{border-top:1px solid var(--hair);padding-top:20px}
+.footer p{font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--gray)}
+.footer p + p{margin-top:6px}
+.footer-links{margin-top:14px;font-size:12px;color:var(--gray)}
+.footer-links a{color:#424245;padding:0 10px;border-left:1px solid var(--hair)}
+.footer-links a:first-child{border-left:0;padding-left:0}
+
+/* ---------------- reveal ---------------- */
+@media (prefers-reduced-motion: no-preference){
+  .js .reveal{opacity:1;transform:translateY(22px);transition:opacity .8s cubic-bezier(.25,.6,.3,1),transform .8s cubic-bezier(.25,.6,.3,1)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ local nav ============ -->
+<nav class="localnav" aria-label="Antalogy">
+  <div class="section-content">
+    <a class="ln-title" href="index.html#top">
+      <img src="appicon.webp" alt="" width="24" height="28">
+      Antalogy
+    </a>
+    <div class="ln-menu">
+      <a href="index.html#top">Home</a>
+      <a href="index.html#assistant">AI&nbsp;Assistant</a>
+      <a href="details.html">Details</a>
+      <a class="ln-pill" href="index.html#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ============ hero ============ -->
+  <header class="hero">
+    <div class="section-content">
+      <h1 class="typ-headline">Product details</h1>
+    </div>
+  </header>
+
+  <!-- ============ FAQ ============ -->
+  <section class="band" id="faq">
+    <div class="section-content">
+
+      <!-- ============ topics list ============ -->
+      <nav class="toc reveal" aria-label="Page sections">
+        <div class="toc-group">
+          <h2 class="toc-title"><a href="#comparison">Antalogy vs. alternatives</a></h2>
+          <ul class="toc-list">
+            <li><a href="#q-functional-view">Functional view</a></li>
+            <li><a href="#q-technology-view">Technology view</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <h2 class="toc-title"><a href="#llm-optimization">LLM optimization</a></h2>
+          <ul class="toc-list">
+            <li><a href="#q-markdown-language-of-ai">Why Markdown is the Native Language of AI</a></li>
+            <li><a href="#q-core-advantages">Core Advantages for AI Workflows</a></li>
+            <li><a href="#q-context-window">The Context Window Impact</a></li>
+            <li><a href="#q-traditional-formats">Why Traditional Formats (DOCX &amp; ODT) Consume More Tokens</a></li>
+            <li><a href="#q-token-consumption">Estimated Token Consumption Comparison</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <h2 class="toc-title"><a href="#privacy">Privacy &amp; Data Protection</a></h2>
+          <ul class="toc-list">
+            <li><a href="#q-no-telemetry">No Data Collection &amp; No Telemetry</a></li>
+            <li><a href="#q-local-architecture">100% Local Architecture</a></li>
+            <li><a href="#q-webview-execution">Local OS WebView Execution</a></li>
+            <li><a href="#q-air-gapped-ai">Air-Gapped AI Integration (Bring Your Own LLM)</a></li>
+            <li><a href="#q-traffic-audits">Open for Traffic Audits</a></li>
+            <li><a href="#q-corporate-status">Corporate Status</a></li>
+            <li><a href="#q-contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="faq-wrap reveal">
+
+        <h3 class="faq-section-title reveal" id="comparison">Comparison of Antalogy with alternatives</h3>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-functional-view">Functional view</h4>
+          <div class="faq-body">
+            <p><strong>Antalogy provides a familiar, Microsoft Word-like ribbon interface and multi-window environment, while seamlessly editing plain <code>.md</code> files underneath.</strong> It enables one-click, non-destructive import of standard business documents (<code>.docx</code>, <code>.odt</code>, <code>.pdf</code>), automatically preserving critical structures like tables, lists, and images, while stripping rich-text bloat into lean Markdown for efficient AI processing. For external business communications, it also provides one-click export to <code>.docx</code> with original styles preserved.</p>
+            <p>By contrast, traditional word processors trap content in verbose, AI-hostile XML binaries, while previous generation Markdown editors rely on unfamiliar, developer-centric interfaces and lack native rich-text document conversion - forcing business users to juggle fragmented plugins or manual copy-pasting to handle everyday documents and AI workflows.</p>
+            <div class="table-scroll" tabindex="0">
+              <table class="compare">
+                <caption>Comparison of Antalogy with other Markdown solutions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Feature / Characteristic</th>
+                    <th scope="col">Antalogy</th>
+                    <th scope="col">Zettlr</th>
+                    <th scope="col">MarkText</th>
+                    <th scope="col">Typora</th>
+                    <th scope="col">Obsidian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Core Paradigm</strong></td><td>Document-centric, familiar Word-like text processor</td><td>Academic &amp; publication workbench</td><td>'Distraction-free' editor with just-in-time rendering</td><td>Minimalist 'distraction-free' editor</td><td>Networked knowledge base (Vaults)</td></tr>
+                  <tr><td><strong>Editor Interface</strong></td><td>True Rich-Text WYSIWYG - Word-style ribbon with hidden syntax)</td><td>Inline Hybrid - renders visuals; keeps <code>#</code>/<code>*</code> dimmed)</td><td>Hides syntax until cursor enters</td><td>Hides syntax until cursor enters</td><td>Hybrid Live Preview + toggleable Source / Reading modes</td></tr>
+                  <tr><td><strong>Multi-Window &amp; Splits</strong></td><td>Separate OS windows per doc as in Word (independent AI chat per window)</td><td>Split mosaics, Tabs and multi-window</td><td>Document tabs and multi-window</td><td>Side-by-side column splits, multi-window</td><td>Pop-out windows + infinite split panes &amp; sliding tabs</td></tr>
+                  <tr><td><strong>Import <code>.docx</code></strong></td><td>Native 1-click import (preserves formatting, tables, lists &amp; PNG, WMF/EMF)</td><td>Pandoc is required</td><td>No native support</td><td>Pandoc is required</td><td>Community plugins only</td></tr>
+                  <tr><td><strong>Export <code>.docx</code></strong></td><td>Native 1-click export (custom Word templates &amp; PNG Mermaid diagrams)</td><td>Pandoc is required</td><td>No native support (requires external Pandoc CLI)</td><td>Pandoc is required</td><td>Community plugins only with required Pandoc</td></tr>
+                  <tr><td><strong>Import <code>.pdf</code></strong></td><td>Native 1-click PDF import (heuristic structure, tables &amp; images)</td><td>No (maintainers exclude PDF/OCR import)</td><td>No</td><td>No</td><td>Native PDF viewer/annotator; third-party plugins for text extraction</td></tr>
+                  <tr><td><strong>Import <code>.odt</code></strong></td><td>Native 1-click ODT import (preserves formatting, tables, lists &amp; PNG)</td><td>Pandoc is required</td><td>No</td><td>Pandoc is required</td><td>Community plugins only</td></tr>
+                  <tr><td><strong>Platforms</strong></td><td>Windows, macOS, Linux (with OS “Open with” integration)</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux, iOS, Android</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Target Audience &amp; Functional Fit</h5>
+            <ul>
+              <li><strong>Antalogy — Business Professionals, Knowledge Workers, Technical Writers &amp; Privacy-Conscious AI Teams needed in full-functional Word Processor for Markdown.</strong>
+                <ul>
+                  <li><strong>Best for:</strong> Users, teams and organizations transitioning from Microsoft Word, Google Docs and Office Suites who want to standardize on Markdown as a clean, AI-native internal document format—without giving up a familiar Fluent UI formatting ribbon or memorizing Markdown syntax.</li>
+                  <li><strong>Functional sweet spot:</strong> Ideal for corporate, legal, or enterprise workflows that require one-click <code>.docx</code>, <code>.pdf</code>, and <code>.odt</code> importing, custom Word template exports, and air-gapped local LLM assistance (via Ollama or LM Studio) with zero telemetry.</li>
+                </ul>
+              </li>
+              <li><strong>Zettlr — Academic Researchers, Students &amp; Long-Form Authors (Modular Files)</strong>
+                <ul>
+                  <li><strong>Best for:</strong> PhD candidates, humanities/social science scholars, journalists, and book authors managing multi-chapter projects split into smaller, manageable Markdown files.</li>
+                  <li><strong>Functional sweet spot:</strong> Purpose-built for citation-heavy writing using Zotero/CSL integration, Zettelkasten note linking, multi-pane reference mosaics, and publication-grade Pandoc/LaTeX exports under an open-source GPL-3.0 license. <em>Note: Not recommended for massive single-file documents—large manuscripts should be split into separate chapter files to avoid Electron/CodeMirror rendering lag.</em></li>
+                </ul>
+              </li>
+              <li><strong>MarkText — Open-Source Advocates, Developers &amp; Distraction-Free Writers (Short-to-Medium Docs)</strong>
+                <ul>
+                  <li><strong>Best for:</strong> Linux/cross-platform users and open-source purists who want Typora's clean, real-time WYSIWYG writing experience without proprietary licensing or cost.</li>
+                  <li><strong>Functional sweet spot:</strong> Great for drafting technical READMEs, KaTeX math notes, and Mermaid flowcharts in a lightweight, tabbed interface with Focus and Typewriter modes. <em>Note: Best kept to short- or medium-sized documents, as its Electron/Muya live-DOM engine slows down significantly on very large single files.</em></li>
+                </ul>
+              </li>
+              <li><strong>Typora — Minimalist Writers, Bloggers &amp; Technical Documentarians</strong>
+                <ul>
+                  <li><strong>Best for:</strong> Solo writers, educators, and documentation authors who prioritize typography, visual polish, and a clutter-free single-canvas experience over complex workspace panes.</li>
+                  <li><strong>Functional sweet spot:</strong> Excels at seamless live-preview drafting, LaTeX math, custom CSS themes, and exporting polished standalone SVG/PNG diagrams, PDFs, or ePubs for a low one-time fee.</li>
+                </ul>
+              </li>
+              <li><strong>Obsidian — Personal Knowledge Managers (PKM), Systems Thinkers &amp; Power Customizers</strong>
+                <ul>
+                  <li><strong>Best for:</strong> Researchers, worldbuilders, developers, and lifelong learners organizing thousands of interconnected notes rather than standalone linear documents.</li>
+                  <li><strong>Functional sweet spot:</strong> Unmatched for bidirectional linking, visual knowledge graphs, infinite split-pane workspaces, cross-device mobile syncing, and deep workflow automation via many community plugins.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-technology-view">Technology view</h4>
+          <div class="faq-body">
+            <p>Antalogy pairs a natively compiled <strong>Go + Wails 3 backend with Svelte 5 and Microsoft FluentUI WebComponents on top of your OS WebView (WebView2 on Windows, WebKit on macOS, GTK WebKit on Linux)</strong>.</p>
+            <p>By contrast, Zettlr, MarkText, Typora, and Obsidian all bundle Electron (Chromium + Node.js) and use Vue, vanilla TypeScript, or jQuery for their UI layers.</p>
+
+            <h5>Technology Stack Comparison</h5>
+            <div class="table-scroll" tabindex="0">
+              <table class="compare">
+                <caption>Comparison of Antalogy technology stack with other Markdown solutions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Stack Layer / Metric</th>
+                    <th scope="col">Antalogy</th>
+                    <th scope="col">Zettlr</th>
+                    <th scope="col">MarkText</th>
+                    <th scope="col">Typora</th>
+                    <th scope="col">Obsidian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Desktop Shell &amp; Runtime</strong></td><td>Wails (Go backend + OS native WebView)</td><td>Electron (Node.js + bundled Chromium)</td><td>Electron (Node.js + bundled Chromium)</td><td>Electron (Node.js + bundled Chromium)</td><td>Electron (desktop) / Capacitor (iOS &amp; Android)</td></tr>
+                  <tr><td><strong>Rendering Engine</strong></td><td>OS WebView (WebView2 on Win, WKWebView on Mac, WebKitGTK on Linux)</td><td>Bundled Chromium</td><td>Bundled Chromium</td><td>Bundled Chromium</td><td>Bundled Chromium (desktop) / OS WebView (mobile)</td></tr>
+                  <tr><td><strong>Backend &amp; Native Logic</strong></td><td>Natively compiled Go - single binary</td><td>TypeScript / Node.js + native C++ add-ons + external Pandoc</td><td>JavaScript / TypeScript (Node.js)</td><td>JavaScript / TypeScript + native OS hooks + Pandoc</td><td>TypeScript / Node.js</td></tr>
+                  <tr><td><strong>UI Framework &amp; Web Components</strong></td><td>Svelte 5 + Microsoft Fluent UI Web Components (no Virtual DOM)</td><td>Vue.js + TypeScript (standard Vue SFCs; no Web Components)</td><td>Vue 3 + TypeScript (standard Vue SFCs; no Web Components)</td><td>Vanilla JS / jQuery (legacy) + custom DOM controls</td><td>Custom TypeScript DOM engine (framework-free; minimal Web Components)</td></tr>
+                  <tr><td><strong>Core Text / Editor Engine</strong></td><td>Custom Svelte 5 rich-text WYSIWYG engine</td><td>CodeMirror 6 (customized with Lezer &amp; inline decorators)</td><td>Muya (custom TypeScript WYSIWYG Markdown engine)</td><td>Custom contenteditable / CodeMirror hybrid engine</td><td>CodeMirror 6 (Live Preview/Source) + Remark/Markdown-it (Reading)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5>Architectural Takeaways</h5>
+            <ul>
+              <li><strong>Native Go + Wails vs. Electron Footprint:</strong> Because Antalogy compiles its backend to native Go and delegates rendering to the OS WebView via Wails it avoids bundling a ~120+ MB Chromium browser and V8 Node.js runtime per app as in other products. </li>
+              <li><strong>Microsoft Fluent UI Web Components &amp; Zero-Virtual-DOM UI:</strong> Antalogy combines Svelte 5's fine-grained reactivity with Microsoft Fluent UI Web Components (built on FAST). Using standards-based Custom Elements gives Antalogy's ribbon, dialogs, and controls native Shadow DOM encapsulation and genuine Microsoft Office ergonomics without Virtual DOM overhead. By contrast, Zettlr and MarkText use Vue's Virtual DOM component model, Obsidian builds a custom TypeScript DOM layer, and Typora still relies on legacy jQuery alongside vanilla JS.</li>
+              <li><strong>Custom WYSIWYG Engines vs. CodeMirror 6:</strong>
+                <ul>
+                  <li><strong>Antalogy</strong> (Svelte 5) and <strong>MarkText</strong> (Muya) rely on custom rich-text/block DOM engines engineered to hide Markdown syntax completely.</li>
+                  <li><strong>Zettlr</strong> and <strong>Obsidian</strong> both build atop CodeMirror 6, using syntax-tree decorations (<code>@lezer/markdown</code>) to swap raw tokens for rendered widgets dynamically as your cursor moves.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="faq-section-title reveal" id="llm-optimization">LLM optimization</h3>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-markdown-language-of-ai">Why Markdown is the Native Language of AI</h4>
+          <div class="faq-body">
+            <p>While formats like <code>.docx</code> and <code>.odt</code> are engineered for print rendering and WYSIWYG editing, <strong>Markdown is engineered for data exchange</strong>. Its hierarchical, plain-text structure aligns perfectly with how Large Language Models (LLMs) parse, reason, and generate text.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-core-advantages">Core Advantages for AI Workflows</h4>
+          <div class="faq-body">
+            <ul>
+              <li><strong>Higher Accuracy:</strong> A clean, semantic structure reduces hallucination rates and improves formatting fidelity in AI outputs. The model focuses on <em>meaning</em>, not hidden styling codes.</li>
+              <li><strong>Faster Inference:</strong> Less structural overhead means quicker tokenization, lower latency, and faster response generation.</li>
+              <li><strong>Future-Proof Archives:</strong> Markdown remains universally readable, editable, and interoperable across decades and platforms. It has no OS dependencies, no vendor lock-in, and zero format decay.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-context-window">The Context Window Impact</h4>
+          <div class="faq-body">
+            <p>The context window is the AI&rsquo;s working memory. Every token spent on XML scaffolding, hidden styling, or metadata is a token stolen from your actual content.</p>
+            <ul>
+              <li><strong>The Rich-Text Penalty:</strong> Structural noise fills the AI&rsquo;s memory faster. As documents grow, the model reaches its token limit sooner, causing it to &ldquo;forget&rdquo; early instructions, cluttering its reasoning and degrading overall output quality.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-traditional-formats">Why Traditional Formats (DOCX &amp; ODT) Consume More Tokens</h4>
+          <div class="faq-body">
+            <p>Both <code>.docx</code> and <code>.odt</code> are fundamentally inefficient for direct LLM processing:</p>
+            <ul>
+              <li><strong>Archive &amp; XML Overhead (ODT):</strong> An <code>.odt</code> file is essentially a ZIP archive containing multiple XML files (<code>content.xml</code>, <code>styles.xml</code>, <code>meta.xml</code>, etc.). If extracted and passed as raw text, verbose OpenDocument tags, redundant style attributes, and extensive metadata severely bloat the token count&mdash;similar to other XML-heavy formats like DOCX or HTML.</li>
+              <li><strong>Hidden Scaffolding (DOCX):</strong> DOCX relies on complex Office Open XML structures that wrap simple text in layers of formatting noise, yielding the same token bloat.</li>
+              <li><strong>Binary Extraction Friction:</strong> Most LLM APIs do not accept raw <code>.odt</code> or <code>.docx</code> binaries directly as text. They require intermediate parsing or extraction tools, which often introduce their own formatting artifacts, errors, or data loss before the text even reaches the AI.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-token-consumption">Estimated Token Consumption Comparison</h4>
+          <div class="faq-body">
+            <p>Switching from a rich-text format (like DOCX or ODT) to Markdown cuts token waste by <strong>31&ndash;35%</strong>, making every token count and stretching your AI budget further across documents of all sizes*:</p>
+            <div class="table-scroll" tabindex="0">
+              <table>
+                <caption>Estimated token consumption, Markdown compared with DOCX or ODT</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Document size (w/o images)</th>
+                    <th scope="col">Markdown tokens (lean)</th>
+                    <th scope="col">DOCX / ODT tokens (est. noise)</th>
+                    <th scope="col">Token waste (overhead)</th>
+                    <th scope="col">Efficiency gain</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Small</strong> (~500 words)</td><td>~650</td><td>~950</td><td>+300 tokens</td><td class="gain">~31%</td></tr>
+                  <tr><td><strong>Medium</strong> (~2,500 words)</td><td>~3,300</td><td>~5,000</td><td>+1,700 tokens</td><td class="gain">~34%</td></tr>
+                  <tr><td><strong>Large</strong> (~10,000 words)</td><td>~13,000</td><td>~20,000</td><td>+7,000 tokens</td><td class="gain">~35%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="foot-note">*Based on typical business documents containing headers, lists, tables, and standard formatting. Note: <code>.odt</code> files often exhibit equal or greater token bloat than <code>.docx</code> due to highly verbose OpenDocument XML namespaces and embedded metadata.</p>
+          </div>
+        </div>
+
+        <h3 class="faq-section-title reveal" id="privacy">Privacy &amp; Data Protection</h3>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-no-telemetry">No Data Collection &amp; No Telemetry</h4>
+          <div class="faq-body">
+            <p>We do not track your usage, we do not log your keystrokes, and we do not collect any personal or behavioral data. There are no tracking scripts, analytics tools, or telemetry frameworks embedded in the software. What you write, edit, or process stays strictly on your machine.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-local-architecture">100% Local Architecture</h4>
+          <div class="faq-body">
+            <p>Antalogy is compiled into a native desktop binary using Go and Wails. It does not look for, connect to, or maintain any cloud backend. Your documents (.md and .docx files) are read and written directly to your local file system. We have no servers capable of receiving or storing your documents.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-webview-execution">Local OS WebView Execution</h4>
+          <div class="faq-body">
+            <p>The user interface is powered by Svelte and rendered through your operating system&rsquo;s native webview engine (WebView2 on Windows, native WebKit on macOS, and WebKitGTK on Linux) instead of a bundled Chromium instance. This ensures the app operates isolated within your local system environment with no unauthorized internet connectivity.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-air-gapped-ai">Air-Gapped AI Integration (Bring Your Own LLM)</h4>
+          <div class="faq-body">
+            <p>The integrated AI Assistant is entirely dormant by default. Antalogy does not route your text through any proprietary AI proxies or intermediate cloud setups. No content is ever sent to an LLM without your explicit, manual action.</p>
+            <ul>
+              <li>Content exchange with LLM only occurs if you explicitly add and input your own OpenAI-compatible API keys or point the app to your own local inference server (such as LM Studio, Lemonade Server, Ollama or Unsloth Desktop). No requirements for additional environment variables for Ollama nor Unsloth as for many apps like OnlyOffice.</li>
+              <li>When active, you may optionally attach your open document content, selected text, or a local file to a chat message. This is done solely through dedicated buttons in the Assistant pane &mdash; nothing is attached automatically or in the background.</li>
+              <li>When &lsquo;Enable AI Assistant&rsquo; option in Settings is checked, the application autodiscovers local LLMs and configured LLM Profiles for their availability status and communicates directly from your device to the endpoint you specified in profiles. No text, prompts, or token matrices are ever sent to us or any third party.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-traffic-audits">Open for Traffic Audits</h4>
+          <div class="faq-body">
+            <p>Because we operate in complete transparency, we invite any user, engineer, or security auditor to drop Antalogy into a secure sandbox or monitor its network traffic using tools like Wireshark. As you switch off &lsquo;Enable AI Assistant&rsquo; option in Settings you will find exactly zero unexpected network calls leaving your machine.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-corporate-status">Corporate Status</h4>
+          <div class="faq-body">
+            <p>Antalogy is currently developed and maintained by an independent group of software engineers in bootstrap mode. As the product transitions into a formal legal structure for enterprise utilities (such as high-volume B2B bulk conversion pipelines and OEM/White Label/Bundle licensing), this policy will remain anchored to the core principle that your standalone desktop files are yours alone.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 class="faq-q" id="q-contact-us">Contact Us</h4>
+          <div class="faq-body">
+            <p>For any privacy-related or technical questions, feel free to reach out directly to the engineering team at: <strong><a href="mailto:info@antalogy.com">info@antalogy.com</a></strong></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="footer" >
+  <div class="section-content">
+    <p>Antalogy — AI-ready desktop word processor. The familiarity of a Word interface for Markdown. The privacy of local-first. The LLM of your choice.</p>
+    <p><strong>Copyright © Antalogy Team (Rights Owners), 2026.</strong></p>
+    <div class="footer-links">
+      <a href="index.html#top">Home</a><a href="index.html#assistant">AI Assistant</a><a href="details.html">Details</a><a href="#privacy">Privacy Policy</a><a href="mailto:info@antalogy.com">Contact Us</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.1, rootMargin:'0px 0px -60px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
